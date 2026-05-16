@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACG · Continuous Improvement & Maturity Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN DIRECTION: Editorial Broadsheet meets Strategic Blueprint ─── */
+/* Warm cream paper with deep ink. Playfair Display serif headings.          */
+/* Felt like holding a beautifully typeset annual report + a war room map.   */
+/* Accent colour: burnt sienna / deep copper.                                */
+
+:root {
+  --cream:    #F5F0E8;
+  --cream2:   #EDE7D9;
+  --cream3:   #E4DCCC;
+  --ink:      #1A1610;
+  --ink2:     #3D3626;
+  --ink3:     #6B6050;
+  --ink4:     #9A8E7E;
+  --copper:   #B5622A;
+  --copper2:  #8F4A1E;
+  --copper-l: rgba(181,98,42,0.12);
+  --copper-ll:rgba(181,98,42,0.06);
+  --gold:     #C9973A;
+  --gold-l:   rgba(201,151,58,0.12);
+  --slate:    #2E3B4E;
+  --slate-l:  rgba(46,59,78,0.10);
+  --sage:     #4A6741;
+  --sage-l:   rgba(74,103,65,0.12);
+  --red-ink:  #8B2020;
+  --red-l:    rgba(139,32,32,0.10);
+  --border:   rgba(26,22,16,0.10);
+  --border2:  rgba(26,22,16,0.06);
+  --rule:     rgba(26,22,16,0.15);
+  --serif:    'Playfair Display', Georgia, serif;
+  --body:     'Libre Baskerville', Georgia, serif;
+  --mono:     'IBM Plex Mono', monospace;
+  --sans:     'IBM Plex Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── PAPER TEXTURE ──────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; mix-blend-mode: multiply;
+}
+
+/* ── LAYOUT ─────────────────────────────────────────────────── */
+.wrapper { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 0 2.5rem 5rem; }
+
+/* ── BROADSHEET MASTHEAD ────────────────────────────────────── */
+.masthead {
+  border-bottom: 3px double var(--rule);
+  padding: 2rem 0 1.4rem;
+  margin-bottom: 0;
+  position: relative;
+}
+.masthead-eyebrow {
+  font-family: var(--mono); font-size: 0.62rem; color: var(--ink4);
+  letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.masthead-eyebrow::before,
+.masthead-eyebrow::after {
+  content: ''; flex: 1; height: 1px; background: var(--rule);
+}
+.masthead-title {
+  font-family: var(--serif); font-weight: 900; font-size: clamp(2.8rem, 6vw, 5.5rem);
+  color: var(--ink); line-height: 0.92; letter-spacing: -0.02em;
+  text-align: center; margin-bottom: 0.6rem;
+}
+.masthead-title em { color: var(--copper); font-style: italic; }
+.masthead-subtitle {
+  font-family: var(--sans); font-weight: 300; font-size: 0.82rem;
+  color: var(--ink3); text-align: center; letter-spacing: 0.06em;
+  margin-bottom: 1.2rem;
+}
+.masthead-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--rule); padding-top: 0.8rem;
+  font-family: var(--mono); font-size: 0.6rem; color: var(--ink4);
+  letter-spacing: 0.08em;
+}
+.masthead-meta-center {
+  font-family: var(--serif); font-style: italic; font-size: 0.75rem;
+  color: var(--ink3);
+}
+
+/* ── COLUMN RULE SYSTEM ────────────────────────────────────── */
+.col-rule { border-top: 1px solid var(--rule); }
+.col-rule-thick { border-top: 2px solid var(--ink2); }
+.col-rule-double { border-top: 3px double var(--rule); }
+
+/* ── NAV ────────────────────────────────────────────────────── */
+.nav-strip {
+  display: flex; border-bottom: 1px solid var(--rule);
+  overflow-x: auto; scrollbar-width: none;
+  background: var(--cream2);
+  margin: 0 -2.5rem; padding: 0 2.5rem;
+}
+.nav-strip::-webkit-scrollbar { display: none; }
+.nav-btn {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 0.8rem 1.2rem;
+  border: none; background: transparent; color: var(--ink3);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: all 0.2s; white-space: nowrap;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.nav-btn:hover { color: var(--copper); }
+.nav-btn.active { color: var(--copper); border-bottom-color: var(--copper); font-weight: 600; }
+
+/* ── TAB PANELS ─────────────────────────────────────────────── */
+.tab-panel { display: none; padding-top: 2.4rem; }
+.tab-panel.active { display: block; animation: pg-in 0.3s ease; }
+@keyframes pg-in { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── SECTION HEADS ──────────────────────────────────────────── */
+.sec-head { margin-bottom: 1.8rem; }
+.sec-label {
+  font-family: var(--mono); font-size: 0.58rem; color: var(--copper);
+  letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.sec-title {
+  font-family: var(--serif); font-weight: 700; font-size: 2.4rem;
+  line-height: 1.05; letter-spacing: -0.02em; color: var(--ink);
+}
+.sec-title em { color: var(--copper); font-style: italic; }
+.sec-sub {
+  font-family: var(--sans); font-weight: 300; font-size: 0.82rem;
+  color: var(--ink3); margin-top: 0.5rem; line-height: 1.6;
+}
+
+/* ── PULL QUOTE ─────────────────────────────────────────────── */
+.pull-quote {
+  border-left: 3px solid var(--copper);
+  padding: 1rem 1.4rem; margin: 1.4rem 0;
+  background: var(--copper-ll);
+  font-family: var(--serif); font-style: italic; font-size: 1.05rem;
+  color: var(--ink2); line-height: 1.55;
+}
+.pull-quote cite {
+  display: block; font-style: normal;
+  font-family: var(--mono); font-size: 0.6rem; color: var(--ink4);
+  letter-spacing: 0.08em; margin-top: 0.5rem;
+}
+
+/* ── CARD GRID ──────────────────────────────────────────────── */
+.grid { display: grid; gap: 1.2rem; }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g21{ grid-template-columns: 2fr 1fr; }
+.g12{ grid-template-columns: 1fr 2fr; }
+
+/* ── EDITORIAL CARD ─────────────────────────────────────────── */
+.ed-card {
+  background: var(--cream2); border: 1px solid var(--border);
+  padding: 1.4rem; position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ed-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,22,16,0.08); }
+.ed-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent, var(--copper));
+}
+.card-label {
+  font-family: var(--mono); font-size: 0.58rem; color: var(--ink4);
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.card-value {
+  font-family: var(--serif); font-weight: 900; font-size: 2.8rem;
+  line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.2rem;
+}
+.card-meta { font-family: var(--sans); font-size: 0.72rem; color: var(--ink3); }
+.card-delta {
+  display: inline-block; font-family: var(--mono); font-size: 0.62rem;
+  padding: 0.15rem 0.5rem; margin-top: 0.5rem;
+  border-radius: 2px; font-weight: 600;
+}
+.delta-up   { background: var(--sage-l); color: var(--sage); }
+.delta-dn   { background: var(--red-l);  color: var(--red-ink); }
+.delta-flat { background: var(--gold-l); color: var(--gold); }
+
+/* ── PROGRESS TRACK ─────────────────────────────────────────── */
+.prog-row { margin-bottom: 1rem; }
+.prog-meta { display: flex; justify-content: space-between; margin-bottom: 0.35rem; }
+.prog-label { font-family: var(--sans); font-size: 0.78rem; color: var(--ink2); font-weight: 400; }
+.prog-val   { font-family: var(--mono); font-size: 0.72rem; color: var(--ink3); }
+.prog-track {
+  height: 8px; background: var(--cream3); position: relative;
+  border: 1px solid var(--border2);
+}
+.prog-fill { height: 100%; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+.prog-target {
+  position: absolute; top: -4px; bottom: -4px; width: 1px;
+  background: var(--copper); opacity: 0.5;
+}
+.prog-target::after {
+  content: attr(data-l); position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 0.5rem; color: var(--copper);
+  white-space: nowrap; opacity: 0.8;
+}
+
+/* ── PANEL ──────────────────────────────────────────────────── */
+.panel {
+  background: var(--cream2); border: 1px solid var(--border);
+}
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border);
+  background: rgba(26,22,16,0.02);
+}
+.panel-title {
+  font-family: var(--serif); font-weight: 700; font-size: 0.95rem;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.panel-badge {
+  font-family: var(--mono); font-size: 0.58rem; color: var(--ink4);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.15rem 0.5rem; border: 1px solid var(--border);
+  background: var(--cream3);
+}
+.panel-body { padding: 1.2rem; }
+
+/* ── DATA TABLE ─────────────────────────────────────────────── */
+.dt { width: 100%; border-collapse: collapse; }
+.dt th {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink4);
+  padding: 0.6rem 0.9rem; text-align: left;
+  border-bottom: 2px solid var(--rule); background: var(--cream3);
+}
+.dt td {
+  padding: 0.75rem 0.9rem; font-size: 0.76rem; color: var(--ink2);
+  border-bottom: 1px solid var(--border2); font-family: var(--sans);
+  vertical-align: middle;
+}
+.dt tr:last-child td { border-bottom: none; }
+.dt tr:hover td { background: rgba(181,98,42,0.04); }
+.dt-pri  { color: var(--ink); font-weight: 500; font-family: var(--body); }
+.dt-mono { font-family: var(--mono); font-size: 0.7rem; }
+
+/* ── STATUS CHIPS ───────────────────────────────────────────── */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.06em;
+  padding: 0.18rem 0.55rem; border: 1px solid; font-weight: 600;
+}
+.chip-done { background: var(--sage-l);    color: var(--sage);    border-color: rgba(74,103,65,0.25); }
+.chip-act  { background: var(--copper-l);  color: var(--copper);  border-color: rgba(181,98,42,0.25); }
+.chip-plan { background: var(--slate-l);   color: var(--slate);   border-color: rgba(46,59,78,0.20); }
+.chip-risk { background: var(--red-l);     color: var(--red-ink); border-color: rgba(139,32,32,0.20); }
+.chip-mon  { background: var(--gold-l);    color: var(--gold);    border-color: rgba(201,151,58,0.25); }
+
+/* ── MINI METRIC ────────────────────────────────────────────── */
+.mm { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border2); }
+.mm:last-child { border-bottom: none; }
+.mm-label { font-family: var(--sans); font-size: 0.74rem; color: var(--ink3); }
+.mm-val   { font-family: var(--mono); font-size: 0.74rem; color: var(--ink); font-weight: 600; }
+
+/* ── ROADMAP TIMELINE ──────────────────────────────────────── */
+.roadmap { position: relative; }
+.roadmap-spine {
+  position: absolute; left: 120px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--copper), var(--cream));
+}
+.rm-item { display: flex; gap: 0; margin-bottom: 2.5rem; position: relative; }
+.rm-item:last-child { margin-bottom: 0; }
+.rm-date {
+  width: 110px; flex-shrink: 0; text-align: right; padding-right: 1.6rem;
+  padding-top: 0.1rem;
+}
+.rm-date-label {
+  font-family: var(--serif); font-weight: 700; font-size: 0.9rem;
+  color: var(--copper); display: block;
+}
+.rm-date-sub {
+  font-family: var(--mono); font-size: 0.58rem; color: var(--ink4);
+  letter-spacing: 0.08em;
+}
+.rm-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid; flex-shrink: 0; margin-top: 3px; margin-left: -6px;
+  position: relative; z-index: 1; background: var(--cream);
+}
+.rm-body { flex: 1; padding-left: 1.6rem; }
+.rm-title {
+  font-family: var(--serif); font-weight: 700; font-size: 1.1rem;
+  color: var(--ink); margin-bottom: 0.3rem; line-height: 1.2;
+}
+.rm-desc {
+  font-family: var(--sans); font-size: 0.76rem; color: var(--ink3);
+  line-height: 1.7; margin-bottom: 0.6rem;
+}
+.rm-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rm-tag {
+  font-family: var(--mono); font-size: 0.58rem; color: var(--ink3);
+  padding: 0.2rem 0.6rem; border: 1px solid var(--border);
+  background: var(--cream); letter-spacing: 0.04em;
+}
+
+/* ── MATURITY MATRIX ────────────────────────────────────────── */
+.maturity-grid { display: grid; gap: 0; border: 1px solid var(--border); }
+.maturity-head {
+  display: grid; grid-template-columns: 180px repeat(5, 1fr);
+  border-bottom: 2px solid var(--rule);
+}
+.mh-blank { background: var(--cream3); padding: 0.8rem; }
+.mh-col {
+  padding: 0.7rem 0.5rem; text-align: center;
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em;
+  text-transform: uppercase; border-left: 1px solid var(--border);
+}
+.mh-1 { background: #F0EBE3; color: var(--ink3); }
+.mh-2 { background: #EAE2D6; color: var(--ink3); }
+.mh-3 { background: rgba(201,151,58,0.12); color: var(--gold); }
+.mh-4 { background: rgba(181,98,42,0.14); color: var(--copper); }
+.mh-5 { background: rgba(74,103,65,0.16); color: var(--sage); }
+
+.maturity-row {
+  display: grid; grid-template-columns: 180px repeat(5, 1fr);
+  border-bottom: 1px solid var(--border2);
+}
+.maturity-row:last-child { border-bottom: none; }
+.mr-label {
+  padding: 1rem 0.9rem; font-family: var(--body); font-size: 0.76rem;
+  color: var(--ink2); font-weight: 700; border-right: 1px solid var(--border);
+  background: rgba(26,22,16,0.02);
+  display: flex; align-items: center;
+}
+.mr-cell {
+  padding: 0.8rem 0.6rem; border-left: 1px solid var(--border2);
+  font-family: var(--sans); font-size: 0.67rem; color: var(--ink3);
+  line-height: 1.5; position: relative;
+}
+.mr-cell.current {
+  background: rgba(181,98,42,0.08);
+  border-left-color: var(--copper);
+}
+.mr-cell.current::before {
+  content: '◆ NOW';
+  position: absolute; top: 4px; right: 6px;
+  font-family: var(--mono); font-size: 0.48rem; color: var(--copper);
+  letter-spacing: 0.08em;
+}
+.mr-cell.target {
+  background: rgba(74,103,65,0.07);
+  border-left-color: var(--sage);
+}
+.mr-cell.target::before {
+  content: '★ TARGET';
+  position: absolute; top: 4px; right: 6px;
+  font-family: var(--mono); font-size: 0.48rem; color: var(--sage);
+  letter-spacing: 0.08em;
+}
+
+/* ── CSI REGISTER TABLE ─────────────────────────────────────── */
+.priority-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-weight: 900; font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.p-h { background: var(--red-l); color: var(--red-ink); border: 1px solid rgba(139,32,32,0.2); }
+.p-m { background: var(--copper-l); color: var(--copper); border: 1px solid rgba(181,98,42,0.2); }
+.p-l { background: var(--slate-l); color: var(--slate); border: 1px solid rgba(46,59,78,0.15); }
+
+/* ── PROGRESS RING ──────────────────────────────────────────── */
+.ring-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+.ring-item { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+.ring-wrap { position: relative; width: 90px; height: 90px; }
+.r-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.r-track { fill: none; stroke: rgba(26,22,16,0.08); stroke-width: 7; }
+.r-fill  { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1); }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-pct { font-family: var(--serif); font-weight: 900; font-size: 1.2rem; color: var(--ink); line-height: 1; }
+.ring-lbl { font-family: var(--mono); font-size: 0.56rem; color: var(--ink4); text-align: center; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ── SAVINGS TABLE ──────────────────────────────────────────── */
+.saving-row {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--border2);
+}
+.saving-row:last-child { border-bottom: none; }
+.saving-rank {
+  font-family: var(--serif); font-weight: 900; font-size: 1.4rem;
+  color: var(--cream3); -webkit-text-stroke: 1px var(--copper);
+  width: 30px; flex-shrink: 0; text-align: center;
+}
+.saving-name { flex: 1; }
+.saving-title { font-family: var(--body); font-size: 0.8rem; color: var(--ink); font-weight: 700; }
+.saving-desc  { font-family: var(--sans); font-size: 0.68rem; color: var(--ink3); }
+.saving-amount {
+  font-family: var(--serif); font-weight: 700; font-size: 1rem;
+  color: var(--sage); text-align: right; flex-shrink: 0;
+}
+.saving-status { flex-shrink: 0; }
+
+/* ── LESSONS CARD ───────────────────────────────────────────── */
+.lesson-card {
+  border-left: 3px solid var(--border);
+  padding: 1rem 1.2rem; margin-bottom: 1rem;
+  background: var(--cream2); transition: border-color 0.2s;
+}
+.lesson-card:hover { border-left-color: var(--copper); }
+.lesson-number {
+  font-family: var(--serif); font-weight: 900; font-size: 0.7rem;
+  color: var(--ink4); margin-bottom: 0.3rem;
+}
+.lesson-title { font-family: var(--body); font-size: 0.88rem; color: var(--ink); font-weight: 700; margin-bottom: 0.4rem; }
+.lesson-body  { font-family: var(--sans); font-size: 0.74rem; color: var(--ink3); line-height: 1.7; }
+.lesson-tags  { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.lesson-tag   { font-family: var(--mono); font-size: 0.56rem; color: var(--ink4); padding: 0.15rem 0.5rem; border: 1px solid var(--border); background: var(--cream); letter-spacing: 0.06em; }
+
+/* ── COLUMNED LAYOUT ────────────────────────────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+.main-aside { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; }
+
+/* ── DIVIDER RULES ──────────────────────────────────────────── */
+.rule      { height: 1px; background: var(--border); margin: 1.4rem 0; }
+.rule-thick{ height: 2px; background: var(--ink2); margin: 2rem 0; }
+.rule-dbl  { border-top: 3px double var(--rule); margin: 2rem 0; }
+
+/* ── SPACER ─────────────────────────────────────────────────── */
+.sp { margin-bottom: 1.4rem; }
+.sp2 { margin-bottom: 2rem; }
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+.site-footer {
+  border-top: 3px double var(--rule); padding: 1.4rem 0 0;
+  display: flex; align-items: flex-start; gap: 2rem;
+  font-family: var(--mono); font-size: 0.6rem; color: var(--ink4);
+  letter-spacing: 0.06em;
+}
+.footer-copy { max-width: 400px; line-height: 1.7; }
+.footer-meta { margin-left: auto; text-align: right; }
+
+/* ── ANNOTATIONS (margin notes) ────────────────────────────── */
+.annotation {
+  font-family: var(--serif); font-style: italic; font-size: 0.76rem;
+  color: var(--ink4); border-top: 1px solid var(--border);
+  padding-top: 0.6rem; margin-top: 1rem; line-height: 1.6;
+}
+
+/* ── HERO MATURITY SCORE ────────────────────────────────────── */
+.hero-score {
+  text-align: center; padding: 2rem; border: 1px solid var(--border);
+  background: var(--cream2); position: relative; overflow: hidden;
+}
+.hero-score::before {
+  content: 'MATURITY';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: var(--serif); font-size: 8rem; font-weight: 900;
+  color: rgba(26,22,16,0.03); letter-spacing: 0.2em; white-space: nowrap;
+  pointer-events: none;
+}
+.hero-level {
+  font-family: var(--mono); font-size: 0.62rem; color: var(--copper);
+  letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.hero-number {
+  font-family: var(--serif); font-weight: 900; font-size: 7rem;
+  color: var(--ink); line-height: 1; letter-spacing: -0.04em;
+}
+.hero-number span { color: var(--copper); }
+.hero-max { font-family: var(--mono); font-size: 0.7rem; color: var(--ink4); margin-bottom: 0.8rem; }
+.hero-label {
+  font-family: var(--serif); font-style: italic; font-size: 1.2rem;
+  color: var(--copper2); margin-bottom: 1rem;
+}
+
+/* ── DOMAIN MATURITY ROW ────────────────────────────────────── */
+.domain-score-row { margin-bottom: 0.9rem; }
+.domain-meta { display: flex; justify-content: space-between; margin-bottom: 0.3rem; align-items: baseline; }
+.domain-name {
+  font-family: var(--body); font-size: 0.8rem; color: var(--ink); font-weight: 700;
+}
+.domain-val {
+  font-family: var(--serif); font-weight: 900; font-size: 1rem; color: var(--copper);
+}
+.domain-track {
+  height: 6px; background: var(--cream3); position: relative; border: 1px solid var(--border2);
+}
+.domain-fill { height: 100%; transition: width 1.3s cubic-bezier(0.4,0,0.2,1); }
+.domain-target-line {
+  position: absolute; top: -4px; bottom: -4px; width: 2px;
+  background: var(--copper); opacity: 0.4;
+}
+
+/* ── INITIATIVE CARD ─────────────────────────────────────────── */
+.init-card {
+  border: 1px solid var(--border); padding: 1.2rem;
+  background: var(--cream2); transition: all 0.2s;
+}
+.init-card:hover { border-color: rgba(181,98,42,0.3); }
+.init-number {
+  font-family: var(--serif); font-weight: 900; font-size: 2rem;
+  color: rgba(26,22,16,0.08); -webkit-text-stroke: 1px var(--border);
+  line-height: 1; margin-bottom: 0.4rem;
+}
+.init-title { font-family: var(--body); font-weight: 700; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.3rem; }
+.init-desc  { font-family: var(--sans); font-size: 0.72rem; color: var(--ink3); line-height: 1.65; margin-bottom: 0.8rem; }
+.init-foot  { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; }
+.init-saving { font-family: var(--mono); font-size: 0.68rem; color: var(--sage); font-weight: 600; }
+.init-due    { font-family: var(--mono); font-size: 0.62rem; color: var(--ink4); }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .g4 { grid-template-columns: repeat(2,1fr); }
+  .main-aside, .two-col { grid-template-columns: 1fr; }
+  .ring-grid { grid-template-columns: repeat(2,1fr); }
+  .maturity-head, .maturity-row { grid-template-columns: 140px repeat(5,1fr); }
+}
+@media (max-width: 700px) {
+  .g4,.g3,.g2 { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+  .wrapper { padding: 0 1.2rem 3rem; }
+  .nav-strip { margin: 0 -1.2rem; padding: 0 1.2rem; }
+  .masthead-title { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ── MASTHEAD ──────────────────────────────────────────────── -->
+  <header class="masthead">
+    <div class="masthead-eyebrow">Aureon Consulting Group · IT Infrastructure & Support</div>
+    <h1 class="masthead-title">Continuous <em>Improvement</em><br>&amp; Maturity Roadmap</h1>
+    <p class="masthead-subtitle">STRATEGIC PROGRAMME · FY2025 – FY2027 · SENIOR IT INFRASTRUCTURE & SUPPORT MANAGER</p>
+    <div class="masthead-meta">
+      <span id="live-date"></span>
+      <span class="masthead-meta-center">"Every deficiency is a design opportunity."</span>
+      <span>CLASSIFICATION: INTERNAL</span>
+    </div>
+  </header>
+
+  <!-- ── NAV ───────────────────────────────────────────────────── -->
+  <nav class="nav-strip" id="navStrip">
+    <button class="nav-btn active" data-tab="overview">§1 Overview</button>
+    <button class="nav-btn" data-tab="maturity">§2 Maturity Model</button>
+    <button class="nav-btn" data-tab="csi-register">§3 CSI Register</button>
+    <button class="nav-btn" data-tab="roadmap">§4 Roadmap</button>
+    <button class="nav-btn" data-tab="savings">§5 Value & Savings</button>
+    <button class="nav-btn" data-tab="lessons">§6 Lessons Learned</button>
+    <button class="nav-btn" data-tab="governance">§7 Governance</button>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════════
+       §1 — OVERVIEW
+  ════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel active" id="tab-overview">
+
+    <div class="sec-head">
+      <div class="sec-label">§ 1 · Programme Overview</div>
+      <h2 class="sec-title">The <em>Improvement</em> Imperative</h2>
+      <p class="sec-sub">ACG's IT function does not treat improvement as a project. It is an operating discipline — embedded in every weekly review, every post-incident debrief, and every budget decision. This dashboard is the living record of that discipline.</p>
+    </div>
+
+    <div class="main-aside sp2">
+      <div>
+        <div class="pull-quote">
+          "An organisation's IT maturity is not measured by the absence of incidents — it is measured by how systematically it learns from them, eliminates their root causes, and raises its capability so the next generation of challenges can be met."
+          <cite>— Senior IT Infrastructure & Support Manager · ACG</cite>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="sp">
+          <div class="sec-label" style="margin-bottom:0.8rem;">Programme Health — FY2025 YTD</div>
+          <div class="grid g4" style="gap:0.8rem;">
+            <div class="ed-card" style="--accent:var(--copper);">
+              <div class="card-label">CSI Items Active</div>
+              <div class="card-value" style="color:var(--copper);">7</div>
+              <div class="card-meta">of 14 total initiatives</div>
+              <div class="card-delta delta-up">3 completed YTD</div>
+            </div>
+            <div class="ed-card" style="--accent:var(--sage);">
+              <div class="card-label">Savings Realised</div>
+              <div class="card-value" style="color:var(--sage);">R<span style="font-size:1.8rem;">140K</span></div>
+              <div class="card-meta">Target: R1.125M pa</div>
+              <div class="card-delta delta-up">Dev/Test shutdown done</div>
+            </div>
+            <div class="ed-card" style="--accent:var(--slate);">
+              <div class="card-label">Overall Maturity</div>
+              <div class="card-value" style="color:var(--slate);">3.1<span style="font-size:1.4rem;color:var(--ink4);">/5</span></div>
+              <div class="card-meta">Defined → Managed</div>
+              <div class="card-delta delta-up">+0.3 vs FY2024</div>
+            </div>
+            <div class="ed-card" style="--accent:var(--red-ink);">
+              <div class="card-label">PIR Actions Open</div>
+              <div class="card-value" style="color:var(--red-ink);">4</div>
+              <div class="card-meta">of 18 raised YTD</div>
+              <div class="card-delta delta-flat">14 closed ✓</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="sec-label" style="margin-bottom:1rem;">Domain Maturity Scores — Current vs Target</div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Incident & Problem Management</span><span class="domain-val">3.4</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:68%;background:linear-gradient(90deg,var(--copper2),var(--copper));"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Change & Release Management</span><span class="domain-val">3.2</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:64%;background:linear-gradient(90deg,var(--copper2),var(--copper));"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Cyber Security</span><span class="domain-val">3.6</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:72%;background:linear-gradient(90deg,var(--sage),#6BAF60);"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Service Desk & ITSM</span><span class="domain-val">3.0</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:60%;background:linear-gradient(90deg,var(--copper2),var(--copper));"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Infrastructure & Cloud</span><span class="domain-val">3.2</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:64%;background:linear-gradient(90deg,var(--copper2),var(--copper));"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Asset & Financial Governance</span><span class="domain-val">2.8</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:56%;background:linear-gradient(90deg,var(--gold),#DEB84A);"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Vendor & Facilities Management</span><span class="domain-val">2.6</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:52%;background:linear-gradient(90deg,var(--gold),#DEB84A);"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="domain-score-row">
+          <div class="domain-meta"><span class="domain-name">Team Leadership & Development</span><span class="domain-val">3.0</span></div>
+          <div class="domain-track"><div class="domain-fill" style="width:60%;background:linear-gradient(90deg,var(--copper2),var(--copper));"></div><div class="domain-target-line" style="left:80%;"></div></div>
+        </div>
+        <div class="annotation">Domain target: Level 4 (Managed) by FY2026 · Level 5 (Optimising) by FY2027 · Tick line = FY2026 target (4.0/5)</div>
+      </div>
+
+      <div>
+        <div class="hero-score">
+          <div class="hero-level">IT Maturity Level · May 2025</div>
+          <div class="hero-number">3<span>.</span>1</div>
+          <div class="hero-max">out of 5.0</div>
+          <div class="hero-label">Defined → Managed</div>
+          <div class="rule"></div>
+          <div style="font-family:var(--mono);font-size:0.62rem;color:var(--ink4);text-align:left;line-height:1.8;">
+            <div>◇ Level 1 — Ad Hoc</div>
+            <div>◇ Level 2 — Repeatable</div>
+            <div style="color:var(--copper);">◆ Level 3 — Defined <em>(current)</em></div>
+            <div>◇ Level 4 — Managed <em>(FY2026 target)</em></div>
+            <div>◇ Level 5 — Optimising <em>(FY2027 target)</em></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Programme at a Glance</span></div>
+          <div class="panel-body">
+            <div class="mm"><span class="mm-label">Total CSI initiatives</span><span class="mm-val">14</span></div>
+            <div class="mm"><span class="mm-label">Completed (YTD)</span><span class="mm-val" style="color:var(--sage);">3</span></div>
+            <div class="mm"><span class="mm-label">In Progress</span><span class="mm-val" style="color:var(--copper);">7</span></div>
+            <div class="mm"><span class="mm-label">Planned</span><span class="mm-val" style="color:var(--slate);">4</span></div>
+            <div class="mm"><span class="mm-label">Annual savings target</span><span class="mm-val">R1.125M</span></div>
+            <div class="mm"><span class="mm-label">Savings realised (YTD)</span><span class="mm-val" style="color:var(--sage);">R140K</span></div>
+            <div class="mm"><span class="mm-label">PIR lessons captured (YTD)</span><span class="mm-val">24</span></div>
+            <div class="mm"><span class="mm-label">PIR actions closed (YTD)</span><span class="mm-val">14 of 18</span></div>
+            <div class="mm"><span class="mm-label">KB articles published (YTD)</span><span class="mm-val">31</span></div>
+            <div class="mm"><span class="mm-label">CSAT trend (6-month)</span><span class="mm-val" style="color:var(--sage);">↑ 4.0 → 4.3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+       §2 — MATURITY MODEL
+  ════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-maturity">
+
+    <div class="sec-head">
+      <div class="sec-label">§ 2 · IT Capability Maturity Model</div>
+      <h2 class="sec-title">Where We <em>Are</em> & Where We Are <em>Going</em></h2>
+      <p class="sec-sub">ACG uses a five-level maturity model adapted from CMMI and ITIL v4 principles. Each domain is assessed independently against the five levels below. Current position and FY2026/FY2027 targets are marked.</p>
+    </div>
+
+    <div class="sp">
+      <div class="grid g4" style="gap:0.8rem; margin-bottom:1.8rem;">
+        <div style="border:1px solid var(--border);padding:1rem;background:var(--cream2);">
+          <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);margin-bottom:0.4rem;">LEVEL 1</div>
+          <div style="font-family:var(--serif);font-weight:900;font-size:1.1rem;color:var(--ink3);">Ad Hoc</div>
+          <div style="font-family:var(--sans);font-size:0.7rem;color:var(--ink4);margin-top:0.3rem;line-height:1.6;">Processes undefined. Success depends on individual heroics. No repeatability. Every incident is treated as unique.</div>
+        </div>
+        <div style="border:1px solid var(--border);padding:1rem;background:var(--cream2);">
+          <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);margin-bottom:0.4rem;">LEVEL 2</div>
+          <div style="font-family:var(--serif);font-weight:900;font-size:1.1rem;color:var(--ink3);">Repeatable</div>
+          <div style="font-family:var(--sans);font-size:0.7rem;color:var(--ink4);margin-top:0.3rem;line-height:1.6;">Basic processes exist. Some documentation. Inconsistent application. Outcomes variable across team members.</div>
+        </div>
+        <div style="border:2px solid var(--copper);padding:1rem;background:var(--copper-ll);">
+          <div style="font-family:var(--mono);font-size:0.6rem;color:var(--copper);margin-bottom:0.4rem;">LEVEL 3 ◆ CURRENT</div>
+          <div style="font-family:var(--serif);font-weight:900;font-size:1.1rem;color:var(--copper);">Defined</div>
+          <div style="font-family:var(--sans);font-size:0.7rem;color:var(--ink3);margin-top:0.3rem;line-height:1.6;">Processes documented and standardised. Consistently applied. Team understands expectations. Governance forums active.</div>
+        </div>
+        <div style="border:1px solid var(--border);padding:1rem;background:var(--cream2);">
+          <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);margin-bottom:0.4rem;">LEVEL 4</div>
+          <div style="font-family:var(--serif);font-weight:900;font-size:1.1rem;color:var(--gold);">Managed</div>
+          <div style="font-family:var(--sans);font-size:0.7rem;color:var(--ink4);margin-top:0.3rem;line-height:1.6;">Quantitative KPIs drive decisions. Processes measured and controlled. Predictable outcomes. Data-driven culture.</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);padding:1rem;background:var(--sage-l);margin-bottom:1.8rem;">
+        <div style="font-family:var(--mono);font-size:0.6rem;color:var(--sage);margin-bottom:0.4rem;">LEVEL 5 ★ FY2027 TARGET</div>
+        <div style="font-family:var(--serif);font-weight:900;font-size:1.1rem;color:var(--sage);">Optimising — Continuous Improvement is an autonomous organisational reflex, not a managed programme.</div>
+        <div style="font-family:var(--sans);font-size:0.72rem;color:var(--ink3);margin-top:0.3rem;line-height:1.6;">At Level 5, ACG's IT function proactively identifies improvement opportunities before problems manifest. The CSI register is fed automatically by telemetry, trend analysis, and a team culture of ownership. Innovation is systematic.</div>
+      </div>
+    </div>
+
+    <div class="sec-label" style="margin-bottom:0.8rem;">Domain Maturity Assessment Matrix — May 2025</div>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+      <div style="min-width:800px;">
+        <div class="maturity-grid">
+          <div class="maturity-head">
+            <div class="mh-blank" style="display:flex;align-items:flex-end;padding:0.8rem;"><span style="font-family:var(--mono);font-size:0.56rem;color:var(--ink4);letter-spacing:0.1em;">DOMAIN</span></div>
+            <div class="mh-col mh-1">Level 1<br>Ad Hoc</div>
+            <div class="mh-col mh-2">Level 2<br>Repeatable</div>
+            <div class="mh-col mh-3">Level 3<br>Defined</div>
+            <div class="mh-col mh-4">Level 4<br>Managed</div>
+            <div class="mh-col mh-5">Level 5<br>Optimising</div>
+          </div>
+          <!-- Row 1 -->
+          <div class="maturity-row">
+            <div class="mr-label">Incident Management</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">Priority matrix, lifecycle, P1 command, PIR process all documented and applied. Escalation paths clear.</div>
+            <div class="mr-cell target">KPI-driven MTTR improvements. Predictive incident prevention via problem management. AI-assisted triage. <em>FY2026 target.</em></div>
+            <div class="mr-cell">Autonomous pattern detection. Zero-touch incident routing. Incident rate continuously declining via systemic elimination.</div>
+          </div>
+          <!-- Row 2 -->
+          <div class="maturity-row">
+            <div class="mr-label">Change Management</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">CAB operating weekly. RFC process defined. Emergency change &lt;10%. Rollback plans mandated.</div>
+            <div class="mr-cell target">Change analytics dashboards. Risk scoring automation. Failed change rate &lt;2%. Predictive impact assessment. <em>FY2026.</em></div>
+            <div class="mr-cell">Fully automated deployment pipeline for standard changes. Human oversight for major only. Near-zero failed changes.</div>
+          </div>
+          <!-- Row 3 -->
+          <div class="maturity-row">
+            <div class="mr-label">Cyber Security</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">MFA 100%. EDR active. SIEM live. Patch 96%. ISO 27001-aligned. POPIA compliant.</div>
+            <div class="mr-cell target">ISO 27001 certified. Zero-trust architecture implemented. SOAR automation for Tier 1 alerts. <em>FY2026 target.</em></div>
+            <div class="mr-cell">Continuous threat hunting. Automated response for all Tier 1/2 alerts. Threat intelligence integrated into development.</div>
+          </div>
+          <!-- Row 4 -->
+          <div class="maturity-row">
+            <div class="mr-label">Service Desk</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">ITIL-aligned. SLA 97.2%. CSAT 4.3. FCR 66.4% (below 70% target). KB growing.</div>
+            <div class="mr-cell target">FCR &gt;75%. Self-service &gt;70%. AI-assisted T1. Proactive user communication. CSAT &gt;4.5. <em>FY2026.</em></div>
+            <div class="mr-cell">Predictive support — issues resolved before user contact. Self-healing for common faults. CSAT consistently &gt;4.8.</div>
+          </div>
+          <!-- Row 5 -->
+          <div class="maturity-row">
+            <div class="mr-label">Infrastructure & Cloud</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">Azure hybrid. ASR active. 99.94% uptime. Backup 99.6%. Capacity monitored monthly.</div>
+            <div class="mr-cell target">Infrastructure as Code adopted. Automated capacity scaling. Reserved Instances optimised. FinOps discipline embedded. <em>FY2026.</em></div>
+            <div class="mr-cell">Fully automated provisioning. Self-healing infrastructure. Continuous cost optimisation. Zero-manual-intervention for standard ops.</div>
+          </div>
+          <!-- Row 6 -->
+          <div class="maturity-row">
+            <div class="mr-label">Asset & Financial Governance</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">Asset register 99.4% accurate. NIST disposal. Monthly licence reconciliation. Budget tracking active.</div>
+            <div class="mr-cell target">Real-time asset dashboard. Automated licence true-up. TCO-based refresh decisions. FinOps integration. <em>FY2026.</em></div>
+            <div class="mr-cell target" style="background:var(--sage-l);">Fully integrated HR/IT/Finance asset lifecycle. Predictive refresh. Zero licence over/under-spend.</div>
+            <div class="mr-cell"></div>
+          </div>
+          <!-- Row 7 -->
+          <div class="maturity-row">
+            <div class="mr-label">Vendor & Facilities</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">Vendor register maintained. PMP active. Quarterly scorecards. Contract pipeline managed.</div>
+            <div class="mr-cell target">Automated vendor performance alerts. SLA breach prediction. Facilities IoT monitoring live. <em>FY2026.</em></div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell"></div>
+          </div>
+          <!-- Row 8 -->
+          <div class="maturity-row">
+            <div class="mr-label">Team Development</div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell"></div>
+            <div class="mr-cell current">1-on-1s fortnightly. Skills plans active. Mentorship programme. Performance scorecards in use.</div>
+            <div class="mr-cell target">Succession plans for all T3 roles. Cross-training coverage &gt;80%. Internal promotion rate tracked. <em>FY2026.</em></div>
+            <div class="mr-cell">Self-directed team learning. Innovation budget. Staff-led improvement programmes. Industry recognition.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation">◆ NOW = current maturity level · ★ TARGET = FY2026 target · Green shading = FY2027 ambition where applicable</div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+       §3 — CSI REGISTER
+  ════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-csi-register">
+
+    <div class="sec-head">
+      <div class="sec-label">§ 3 · Continual Service Improvement Register</div>
+      <h2 class="sec-title">Live <em>Improvement</em> Programme</h2>
+      <p class="sec-sub">Every improvement initiative is logged, prioritised, owned, and tracked to measurable outcome. The register is reviewed monthly and reported to the Group CIO quarterly. Items are sourced from PIRs, SLA breaches, CSAT feedback, capacity analysis, and audit findings.</p>
+    </div>
+
+    <div class="panel sp2">
+      <div class="panel-head"><span class="panel-title">CSI Register — All Initiatives</span><span class="panel-badge">14 ITEMS · FY2025</span></div>
+      <div style="overflow-x:auto;">
+        <table class="dt" style="min-width:900px;">
+          <thead>
+            <tr>
+              <th>ID</th><th>Initiative</th><th>Source</th><th>Priority</th>
+              <th>Owner</th><th>Annual Saving</th><th>Target</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dt-mono">CSI-001</td>
+              <td class="dt-pri">Teams chat bot for password reset & common requests</td>
+              <td class="dt-mono">CSAT surveys · FCR analysis</td>
+              <td><div class="priority-num p-h">1</div></td>
+              <td class="dt-mono">Desktop Lead</td>
+              <td class="dt-mono" style="color:var(--sage);">R180,000</td>
+              <td class="dt-mono">Q2 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-002</td>
+              <td class="dt-pri">Automate Joiner/Mover/Leaver triggers from HR system</td>
+              <td class="dt-mono">JML SLA breaches · Manual effort</td>
+              <td><div class="priority-num p-h">1</div></td>
+              <td class="dt-mono">Systems Engineer</td>
+              <td class="dt-mono" style="color:var(--sage);">R120,000</td>
+              <td class="dt-mono">Q3 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-003</td>
+              <td class="dt-pri">Azure Reserved Instance conversion (40% of prod VMs)</td>
+              <td class="dt-mono">Azure cost review · FinOps</td>
+              <td><div class="priority-num p-h">1</div></td>
+              <td class="dt-mono">Systems Engineer</td>
+              <td class="dt-mono" style="color:var(--sage);">R380,000</td>
+              <td class="dt-mono">Q2 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-004</td>
+              <td class="dt-pri">Publish top 20 KB articles to self-service portal</td>
+              <td class="dt-mono">FCR analysis · PIR findings</td>
+              <td><div class="priority-num p-m">2</div></td>
+              <td class="dt-mono">SD Supervisor</td>
+              <td class="dt-mono">—</td>
+              <td class="dt-mono">Q2 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-005</td>
+              <td class="dt-pri">Azure Monitor live dashboard visible to all IT staff</td>
+              <td class="dt-mono">Ops review feedback</td>
+              <td><div class="priority-num p-m">2</div></td>
+              <td class="dt-mono">IT Ops Analyst</td>
+              <td class="dt-mono">—</td>
+              <td class="dt-mono">Q3 2025</td>
+              <td><span class="chip chip-plan">Planned</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-006</td>
+              <td class="dt-pri">ISP contract renegotiation — 4 SA offices at renewal</td>
+              <td class="dt-mono">Vendor review · Budget analysis</td>
+              <td><div class="priority-num p-m">2</div></td>
+              <td class="dt-mono">Network Engineer</td>
+              <td class="dt-mono" style="color:var(--sage);">R240,000</td>
+              <td class="dt-mono">Q3 2025</td>
+              <td><span class="chip chip-plan">Planned</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-007</td>
+              <td class="dt-pri">Quarterly firewall ruleset review process formalised</td>
+              <td class="dt-mono">Security audit finding</td>
+              <td><div class="priority-num p-m">2</div></td>
+              <td class="dt-mono">Security Admin</td>
+              <td class="dt-mono">—</td>
+              <td class="dt-mono">Q3 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-008</td>
+              <td class="dt-pri">SaaS rationalisation — target 2 redundant tools</td>
+              <td class="dt-mono">Licence audit · Budget review</td>
+              <td><div class="priority-num p-m">2</div></td>
+              <td class="dt-mono">IT Manager</td>
+              <td class="dt-mono" style="color:var(--sage);">R180,000</td>
+              <td class="dt-mono">Q4 2025</td>
+              <td><span class="chip chip-plan">Planned</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-009</td>
+              <td class="dt-pri">Vendor scorecard template for all managed vendors</td>
+              <td class="dt-mono">Vendor performance review</td>
+              <td><div class="priority-num p-l">3</div></td>
+              <td class="dt-mono">Vendor Officer</td>
+              <td class="dt-mono">—</td>
+              <td class="dt-mono">Q4 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-010</td>
+              <td class="dt-pri">Dev/Test Azure auto-shutdown outside business hours</td>
+              <td class="dt-mono">Azure cost anomaly · Ops review</td>
+              <td><div class="priority-num p-h">1</div></td>
+              <td class="dt-mono">Systems Engineer</td>
+              <td class="dt-mono" style="color:var(--sage);">R95,000</td>
+              <td class="dt-mono">Jan 2025</td>
+              <td><span class="chip chip-done">Complete</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-011</td>
+              <td class="dt-pri">Orphaned Azure resource quarterly cleanup</td>
+              <td class="dt-mono">Azure cost review</td>
+              <td><div class="priority-num p-m">2</div></td>
+              <td class="dt-mono">IT Ops Analyst</td>
+              <td class="dt-mono" style="color:var(--sage);">R45,000</td>
+              <td class="dt-mono">Ongoing</td>
+              <td><span class="chip chip-done">Complete</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-012</td>
+              <td class="dt-pri">CAB post-change verification test (SD-WAN)</td>
+              <td class="dt-mono">INC-4821 PIR finding</td>
+              <td><div class="priority-num p-h">1</div></td>
+              <td class="dt-mono">Network Engineer</td>
+              <td class="dt-mono">—</td>
+              <td class="dt-mono">May 2025</td>
+              <td><span class="chip chip-done">Complete</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-013</td>
+              <td class="dt-pri">ISO 27001 formal certification programme</td>
+              <td class="dt-mono">Strategy · Compliance gap</td>
+              <td><div class="priority-num p-m">2</div></td>
+              <td class="dt-mono">Security Admin</td>
+              <td class="dt-mono">—</td>
+              <td class="dt-mono">Q4 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+            <tr>
+              <td class="dt-mono">CSI-014</td>
+              <td class="dt-pri">Print reduction programme (30% colour volume reduction)</td>
+              <td class="dt-mono">Cost review · Sustainability</td>
+              <td><div class="priority-num p-l">3</div></td>
+              <td class="dt-mono">Desktop Lead</td>
+              <td class="dt-mono" style="color:var(--sage);">R65,000</td>
+              <td class="dt-mono">Q2 2025</td>
+              <td><span class="chip chip-act">In Progress</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="annotation">Priority 1 = High impact/urgency · Priority 2 = Medium · Priority 3 = Low. All items reviewed monthly at IT Operations Review. Items not progressed for 2 consecutive months escalated to Group CIO.</div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+       §4 — ROADMAP
+  ════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-roadmap">
+
+    <div class="sec-head">
+      <div class="sec-label">§ 4 · Strategic Improvement Roadmap</div>
+      <h2 class="sec-title">The Path to <em>Level 5</em></h2>
+      <p class="sec-sub">A three-year roadmap (FY2025–FY2027) designed to move ACG's IT function from Defined (Level 3) to Optimising (Level 5) maturity across all domains. Each phase builds on the previous — capability must be embedded before automation can amplify it.</p>
+    </div>
+
+    <div class="main-aside">
+      <div>
+        <div class="roadmap">
+          <div class="roadmap-spine"></div>
+
+          <div class="rm-item">
+            <div class="rm-date"><span class="rm-date-label">Q1–Q2<br>2025</span><span class="rm-date-sub">Complete</span></div>
+            <div class="rm-dot" style="border-color:var(--sage);background:var(--sage);"></div>
+            <div class="rm-body">
+              <div class="rm-title">Foundation — Closing the Process Gaps</div>
+              <div class="rm-desc">Ensuring all core ITIL processes are documented, consistently applied, and governed. This phase eliminates the variability that characterises Level 2 operations and establishes the documented baseline required before any automation is meaningful.</div>
+              <div class="rm-items">
+                <span class="rm-tag">✓ Incident lifecycle documented</span>
+                <span class="rm-tag">✓ CAB established</span>
+                <span class="rm-tag">✓ PIR process mandated</span>
+                <span class="rm-tag">✓ Dev/Test shutdown deployed</span>
+                <span class="rm-tag">✓ SD-WAN post-change test added to CAB</span>
+                <span class="rm-tag">✓ Asset register audited — 99.4% accuracy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rm-item">
+            <div class="rm-date"><span class="rm-date-label">Q3–Q4<br>2025</span><span class="rm-date-sub">In Progress</span></div>
+            <div class="rm-dot" style="border-color:var(--copper);"></div>
+            <div class="rm-body">
+              <div class="rm-title">Automation — Reducing Manual Toil</div>
+              <div class="rm-desc">Automating the repeatable, low-value work that consumes team capacity and introduces human error. The goal is not to replace people — it is to free them for higher-value analytical and relationship work that drives improvement.</div>
+              <div class="rm-items">
+                <span class="rm-tag">→ JML HR automation (CSI-002)</span>
+                <span class="rm-tag">→ Teams self-service bot (CSI-001)</span>
+                <span class="rm-tag">→ Azure Reserved Instances (CSI-003)</span>
+                <span class="rm-tag">→ KB articles top 20 (CSI-004)</span>
+                <span class="rm-tag">→ ISP renegotiation (CSI-006)</span>
+                <span class="rm-tag">→ Vendor scorecards (CSI-009)</span>
+                <span class="rm-tag">→ ISO 27001 programme (CSI-013)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rm-item">
+            <div class="rm-date"><span class="rm-date-label">H1<br>2026</span><span class="rm-date-sub">FY2026 Target</span></div>
+            <div class="rm-dot" style="border-color:var(--gold);"></div>
+            <div class="rm-body">
+              <div class="rm-title">Level 4 — Measurement-Driven Operations</div>
+              <div class="rm-desc">Achieving Level 4 Managed maturity means every operational decision is backed by data. KPI dashboards are not reporting tools — they are the primary input to every weekly team conversation, every investment case, and every improvement priority.</div>
+              <div class="rm-items">
+                <span class="rm-tag">Azure Monitor live dashboard (CSI-005)</span>
+                <span class="rm-tag">SaaS rationalisation complete (CSI-008)</span>
+                <span class="rm-tag">ISO 27001 certification achieved (CSI-013)</span>
+                <span class="rm-tag">Zero-trust architecture design</span>
+                <span class="rm-tag">FinOps discipline embedded</span>
+                <span class="rm-tag">Succession plans — all T3 roles</span>
+                <span class="rm-tag">Infrastructure as Code pilot</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rm-item">
+            <div class="rm-date"><span class="rm-date-label">H2<br>2026</span><span class="rm-date-sub">FY2026</span></div>
+            <div class="rm-dot" style="border-color:var(--gold);"></div>
+            <div class="rm-body">
+              <div class="rm-title">Level 4+ — Predictive & Proactive</div>
+              <div class="rm-desc">Moving beyond reactive measurement to predictive capability. Capacity alerts don't fire at 80% — the system flags the trend at 60% and requests a procurement decision three months before it matters.</div>
+              <div class="rm-items">
+                <span class="rm-tag">Predictive capacity management</span>
+                <span class="rm-tag">SOAR for Tier 1 security alerts</span>
+                <span class="rm-tag">Automated change risk scoring</span>
+                <span class="rm-tag">AI-assisted Tier 1 triage pilot</span>
+                <span class="rm-tag">Real-time asset lifecycle dashboard</span>
+                <span class="rm-tag">Facilities IoT temperature monitoring</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rm-item">
+            <div class="rm-date"><span class="rm-date-label">FY<br>2027</span><span class="rm-date-sub">Ambition</span></div>
+            <div class="rm-dot" style="border-color:var(--sage);"></div>
+            <div class="rm-body">
+              <div class="rm-title">Level 5 — Self-Improving Organisation</div>
+              <div class="rm-desc">Level 5 is not a destination — it is a state of being. At this level, ACG's IT function does not wait to be told what to improve. The team identifies opportunities, builds the case, and implements improvements as a natural operating rhythm. The CSI register feeds itself.</div>
+              <div class="rm-items">
+                <span class="rm-tag">Infrastructure as Code — production</span>
+                <span class="rm-tag">Self-healing for common faults</span>
+                <span class="rm-tag">Zero-touch standard change deployment</span>
+                <span class="rm-tag">Fully integrated HR/IT/Finance lifecycle</span>
+                <span class="rm-tag">Industry recognition / benchmarking</span>
+                <span class="rm-tag">Innovation budget — team proposals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel" style="margin-bottom:1.2rem;">
+          <div class="panel-head"><span class="panel-title">FY2025 Milestone Tracker</span></div>
+          <div class="panel-body">
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">CSI-001: Teams Bot</span><span class="prog-val" style="color:var(--copper);">60%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:60%;background:var(--copper);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">CSI-002: JML Automation</span><span class="prog-val" style="color:var(--copper);">25%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:25%;background:var(--copper);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">CSI-003: Reserved Instances</span><span class="prog-val" style="color:var(--copper);">60%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:60%;background:var(--copper);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">CSI-004: KB Articles</span><span class="prog-val" style="color:var(--copper);">55%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:55%;background:var(--copper);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">CSI-013: ISO 27001</span><span class="prog-val" style="color:var(--gold);">40%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:40%;background:var(--gold);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">CSI-010: Dev/Test Shutdown</span><span class="prog-val" style="color:var(--sage);">100%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--sage);"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Investment Phasing</span></div>
+          <div class="panel-body">
+            <div class="mm"><span class="mm-label">FY2025 CSI spend (approved)</span><span class="mm-val">R0 (process-led)</span></div>
+            <div class="mm"><span class="mm-label">FY2026 investment requirement</span><span class="mm-val">~R1.8M</span></div>
+            <div class="mm"><span class="mm-label">FY2027 investment requirement</span><span class="mm-val">~R2.4M</span></div>
+            <div class="mm"><span class="mm-label">3-year NPV of savings</span><span class="mm-val" style="color:var(--sage);">~R8.2M</span></div>
+            <div class="mm"><span class="mm-label">Payback period (estimated)</span><span class="mm-val">~18 months</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+       §5 — VALUE & SAVINGS
+  ════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-savings">
+
+    <div class="sec-head">
+      <div class="sec-label">§ 5 · Value Realisation & Cost Savings</div>
+      <h2 class="sec-title">Proving IT <em>Investment</em> Returns</h2>
+      <p class="sec-sub">Every CSI initiative with a financial dimension is tracked to confirmed cash saving or cost avoidance. The IT function is accountable for demonstrating value, not merely reporting activity.</p>
+    </div>
+
+    <div class="grid g4 sp" style="gap:0.8rem;">
+      <div class="ed-card" style="--accent:var(--sage);">
+        <div class="card-label">Annual Savings Target</div>
+        <div class="card-value" style="color:var(--sage);">R1.1M</div>
+        <div class="card-meta">Across 7 financial CSI items</div>
+        <div class="card-delta delta-up">R95K confirmed Q1</div>
+      </div>
+      <div class="ed-card" style="--accent:var(--copper);">
+        <div class="card-label">YTD Savings Realised</div>
+        <div class="card-value" style="color:var(--copper);">R140K</div>
+        <div class="card-meta">Dev/Test + Orphan cleanup</div>
+        <div class="card-delta delta-flat">12.4% of annual target</div>
+      </div>
+      <div class="ed-card" style="--accent:var(--slate);">
+        <div class="card-label">Savings In Pipeline</div>
+        <div class="card-value" style="color:var(--slate);">R985K</div>
+        <div class="card-meta">Expected to land H2 2025</div>
+        <div class="card-delta delta-up">Reserved Instances = R380K</div>
+      </div>
+      <div class="ed-card" style="--accent:var(--gold);">
+        <div class="card-label">3-Year NPV Estimate</div>
+        <div class="card-value" style="color:var(--gold);">R8.2M</div>
+        <div class="card-meta">All CSI + maturity investments</div>
+        <div class="card-delta delta-up">Payback: ~18 months</div>
+      </div>
+    </div>
+
+    <div class="main-aside sp2">
+      <div>
+        <div class="sec-label" style="margin-bottom:1rem;">Savings Initiatives — Ranked by Value</div>
+        <div class="saving-row">
+          <div class="saving-rank">1</div>
+          <div class="saving-name">
+            <div class="saving-title">Azure Reserved Instances (CSI-003)</div>
+            <div class="saving-desc">Convert 40% of production VMs to 1-year Reserved Instances. Committed compute at 40% discount vs pay-as-you-go.</div>
+          </div>
+          <div>
+            <div class="saving-amount">R380,000 pa</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);">Q2 2025</div>
+          </div>
+          <div class="saving-status"><span class="chip chip-act">60% Done</span></div>
+        </div>
+        <div class="saving-row">
+          <div class="saving-rank">2</div>
+          <div class="saving-name">
+            <div class="saving-title">ISP Contract Renegotiation (CSI-006)</div>
+            <div class="saving-desc">4 SA office ISP contracts renewing in Q3. Market benchmarking shows 15–22% reduction achievable. Collective renegotiation approach.</div>
+          </div>
+          <div>
+            <div class="saving-amount">R240,000 pa</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);">Q3 2025</div>
+          </div>
+          <div class="saving-status"><span class="chip chip-plan">Planned</span></div>
+        </div>
+        <div class="saving-row">
+          <div class="saving-rank">3</div>
+          <div class="saving-name">
+            <div class="saving-title">JML HR Automation — Licence Reclaim (CSI-002)</div>
+            <div class="saving-desc">Automated leaver licence reclaim currently takes an average of 4.2 hours manually. Automation targets same-day API trigger, eliminating licences held for departing staff beyond exit date.</div>
+          </div>
+          <div>
+            <div class="saving-amount">R120,000 pa</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);">Q3 2025</div>
+          </div>
+          <div class="saving-status"><span class="chip chip-act">Planning</span></div>
+        </div>
+        <div class="saving-row">
+          <div class="saving-rank">4</div>
+          <div class="saving-name">
+            <div class="saving-title">Self-Service Bot — T1 Call Deflection (CSI-001)</div>
+            <div class="saving-desc">Teams bot handling password resets, software requests, and status checks deflects est. 300 calls/month from T1 queue. Frees service desk capacity for complex work.</div>
+          </div>
+          <div>
+            <div class="saving-amount">R180,000 pa</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);">Q2 2025</div>
+          </div>
+          <div class="saving-status"><span class="chip chip-act">60% Done</span></div>
+        </div>
+        <div class="saving-row">
+          <div class="saving-rank">5</div>
+          <div class="saving-name">
+            <div class="saving-title">SaaS Rationalisation (CSI-008)</div>
+            <div class="saving-desc">Identifying 2 redundant SaaS tools through usage analysis. Target: consolidate functionality into existing M365 E5 capabilities already licensed.</div>
+          </div>
+          <div>
+            <div class="saving-amount">R180,000 pa</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);">Q4 2025</div>
+          </div>
+          <div class="saving-status"><span class="chip chip-plan">Planned</span></div>
+        </div>
+        <div class="saving-row">
+          <div class="saving-rank">6</div>
+          <div class="saving-name">
+            <div class="saving-title">Dev/Test Azure Auto-Shutdown (CSI-010)</div>
+            <div class="saving-desc">Azure Automation runbook shuts down dev/test VMs outside business hours. Confirmed saving from January 2025. Monthly orphan resource cleanup adds additional R3–4K/month.</div>
+          </div>
+          <div>
+            <div class="saving-amount">R140,000 pa</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--ink4);">Jan 2025 ✓</div>
+          </div>
+          <div class="saving-status"><span class="chip chip-done">Confirmed</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel" style="margin-bottom:1.2rem;">
+          <div class="panel-head"><span class="panel-title">Non-Financial Value</span></div>
+          <div class="panel-body">
+            <p style="font-family:var(--sans);font-size:0.74rem;color:var(--ink3);margin-bottom:1rem;line-height:1.7;">Not all improvement value is financial. The following outcomes are tracked as equally important to cost savings.</p>
+            <div class="mm"><span class="mm-label">CSAT improvement (6-month)</span><span class="mm-val" style="color:var(--sage);">4.0 → 4.3 (+7.5%)</span></div>
+            <div class="mm"><span class="mm-label">P1 incidents (YTD vs prior year)</span><span class="mm-val" style="color:var(--sage);">-25% reduction</span></div>
+            <div class="mm"><span class="mm-label">P1 RTO achievement</span><span class="mm-val" style="color:var(--sage);">100% (8 of 8 YTD)</span></div>
+            <div class="mm"><span class="mm-label">FCR rate trend (6-month)</span><span class="mm-val" style="color:var(--copper);">Fluctuating (KB focus needed)</span></div>
+            <div class="mm"><span class="mm-label">Patch compliance (vs 12 months ago)</span><span class="mm-val" style="color:var(--sage);">+6.2 percentage points</span></div>
+            <div class="mm"><span class="mm-label">Asset register accuracy improvement</span><span class="mm-val" style="color:var(--sage);">94% → 99.4%</span></div>
+            <div class="mm"><span class="mm-label">Staff development (certs pursued)</span><span class="mm-val">7 active in FY2025</span></div>
+            <div class="mm"><span class="mm-label">ISO 27001 gap score improvement</span><span class="mm-val" style="color:var(--sage);">83% → 87%</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Savings Confidence Ratings</span></div>
+          <div class="panel-body">
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">Dev/Test + Orphan (confirmed)</span><span class="prog-val" style="color:var(--sage);">R140K · 100%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--sage);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">Reserved Instances (in delivery)</span><span class="prog-val" style="color:var(--copper);">R380K · 85%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:85%;background:var(--copper);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">Self-service bot (in delivery)</span><span class="prog-val" style="color:var(--copper);">R180K · 75%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:75%;background:var(--copper);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">ISP renegotiation (planned)</span><span class="prog-val" style="color:var(--gold);">R240K · 65%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:65%;background:var(--gold);"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-meta"><span class="prog-label">SaaS rationalisation (planned)</span><span class="prog-val" style="color:var(--gold);">R180K · 55%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:55%;background:var(--gold);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+       §6 — LESSONS LEARNED
+  ════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-lessons">
+
+    <div class="sec-head">
+      <div class="sec-label">§ 6 · Lessons Learned Register</div>
+      <h2 class="sec-title">What We <em>Know</em> Now That We Did Not Before</h2>
+      <p class="sec-sub">Every P1 post-incident review, every SLA breach, and every failed change produces a lesson. These lessons are published to the team, incorporated into runbooks and processes, and reviewed annually to verify they have produced permanent change.</p>
+    </div>
+
+    <div class="two-col sp">
+      <div>
+        <div class="sec-label" style="margin-bottom:1rem;">FY2025 — Post-Incident Lessons</div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 01 · May 2025 · INC-4821 (P1)</div>
+          <div class="lesson-title">Post-change verification must be mandatory in the CAB template — not optional</div>
+          <div class="lesson-body">The Teams Phone P1 was caused by an SBC misconfiguration introduced during a maintenance window. The SD-WAN failover probe issue from January 2025 had the same root cause pattern: a change was made correctly, but the verification step was not performed. Adding explicit verification steps to the CAB change template for network and telephony changes eliminates this class of failure.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">CHANGE MANAGEMENT</span>
+            <span class="lesson-tag">CAB TEMPLATE</span>
+            <span class="lesson-tag">TELEPHONY</span>
+            <span class="lesson-tag">IMPLEMENTED</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 02 · May 2025 · INC-4947 (P1)</div>
+          <div class="lesson-title">The Windows Update exclusion list is a security control — it must be maintained as one</div>
+          <div class="lesson-body">The Azure AD Connect failure was caused by a Windows Update that was not excluded. The exclusion list existed but had not been updated after the Connect agent was upgraded. Exclusion lists are not static documents. They must be reviewed when any infrastructure component changes, not just at the monthly patch cycle. The WSUS exclusion list is now owned by the Security Administrator and reviewed at each CAB.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">PATCH MANAGEMENT</span>
+            <span class="lesson-tag">IDENTITY</span>
+            <span class="lesson-tag">WSUS GOVERNANCE</span>
+            <span class="lesson-tag">IMPLEMENTED</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 03 · January 2025 · INC-4521 (SD-WAN)</div>
+          <div class="lesson-title">Network health-check probe configuration must be validated after every network change as a hard gate</div>
+          <div class="lesson-body">The Durban office 3-hour connectivity loss was entirely preventable. The SD-WAN failover probe was misconfigured during a November upgrade and was never tested. A 60-second failover simulation after the November change would have caught this. This is now a mandatory post-change step in the network change template — not a recommendation.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">NETWORK</span>
+            <span class="lesson-tag">SD-WAN</span>
+            <span class="lesson-tag">POST-CHANGE TESTING</span>
+            <span class="lesson-tag">IMPLEMENTED</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 04 · March 2025 · PIR-Q1-DR-TEST</div>
+          <div class="lesson-title">DR runbook currency must be enforced as a CAB condition — not a quarterly reminder</div>
+          <div class="lesson-body">The Q1 ASR failover test identified two runbook steps that no longer matched the current infrastructure configuration, adding 22 minutes to the recovery time. Both were corrected before go-live but should never have existed in the production runbook. Every RFC that changes infrastructure must include a runbook update as a mandatory deliverable. This is now a CAB closure condition.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">DISASTER RECOVERY</span>
+            <span class="lesson-tag">RUNBOOK GOVERNANCE</span>
+            <span class="lesson-tag">CAB CLOSURE CONDITION</span>
+            <span class="lesson-tag">IMPLEMENTED</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-label" style="margin-bottom:1rem;">Process & Operational Lessons</div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 05 · February 2025 · CSAT Review</div>
+          <div class="lesson-title">Ticket closure without user confirmation creates more dissatisfaction than the original fault</div>
+          <div class="lesson-body">CSAT analysis revealed that 31% of sub-4.0 CSAT scores were attributed to tickets closed without user confirmation. Users who called back to reopen their ticket gave the lowest scores. The 48-hour auto-close rule has been tightened: auto-close is now accompanied by an explicit communication explaining it, and the CSAT survey is dispatched at close — not 24 hours later.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">SERVICE DESK</span>
+            <span class="lesson-tag">CSAT</span>
+            <span class="lesson-tag">TICKET CLOSURE PROCESS</span>
+            <span class="lesson-tag">IMPLEMENTED</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 06 · April 2025 · P2 Breach Analysis</div>
+          <div class="lesson-title">Cross-training gaps create SLA fragility — one absence should not cause three SLA breaches</div>
+          <div class="lesson-body">Three P2 SLA breaches in one week were all caused by the simultaneous absence of two desktop engineers. The resolution skills existed in the team — they simply weren't distributed across enough people. Cross-training is now a mandatory performance objective for every T2 engineer, with 80% of T2 skills required to be covered by at least two people.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">DESKTOP ENGINEERING</span>
+            <span class="lesson-tag">RESILIENCE</span>
+            <span class="lesson-tag">CROSS-TRAINING</span>
+            <span class="lesson-tag">IN PROGRESS</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 07 · March 2025 · Vendor Review</div>
+          <div class="lesson-title">Vendor SLA monitoring that happens after a breach has already failed its purpose</div>
+          <div class="lesson-body">The London ISP outage in May was not the first time that office had experienced connectivity issues. Monthly SLA reports showed a degrading trend over three months that was reviewed but not actioned. SLA monitoring must include trend alerting — not just threshold alerting. When a vendor's monthly SLA moves adversely for two consecutive months, it triggers an automatic review meeting, not a note in the report.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">VENDOR MANAGEMENT</span>
+            <span class="lesson-tag">SLA MONITORING</span>
+            <span class="lesson-tag">TREND ANALYSIS</span>
+            <span class="lesson-tag">ACTION RAISED</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-number">Lesson 08 · Ongoing · Self-Service Analysis</div>
+          <div class="lesson-title">Self-service adoption stalls when the portal is harder to use than calling the service desk</div>
+          <div class="lesson-body">Self-service portal adoption at 48% is below the 60% target. User interviews revealed the primary barrier: it takes 4–6 clicks to raise a password reset via the portal vs one phone call to the service desk. The bot (CSI-001) addresses this directly. But the lesson is broader: every self-service journey must be benchmarked against the phone call experience, not against "best practice" portal design.</div>
+          <div class="lesson-tags">
+            <span class="lesson-tag">SELF-SERVICE</span>
+            <span class="lesson-tag">USER EXPERIENCE</span>
+            <span class="lesson-tag">PORTAL DESIGN</span>
+            <span class="lesson-tag">CSI-001</span>
+          </div>
+        </div>
+
+        <div class="annotation">Lessons are reviewed quarterly at the IT Operations Review. Any lesson where the implementing action has not produced measurable improvement within 90 days is re-investigated. The goal is not to document learning — it is to change behaviour permanently.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+       §7 — GOVERNANCE
+  ════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-governance">
+
+    <div class="sec-head">
+      <div class="sec-label">§ 7 · Improvement Governance Framework</div>
+      <h2 class="sec-title">How Improvement is <em>Governed</em></h2>
+      <p class="sec-sub">Improvement without governance is wishful thinking. This section defines the forums, cadences, owners, and escalation paths that ensure every CSI initiative progresses, every lesson is acted on, and the CIO receives accurate visibility of the programme's health.</p>
+    </div>
+
+    <div class="two-col sp">
+      <div>
+        <div class="panel sp">
+          <div class="panel-head"><span class="panel-title">Governance Forum Cadence</span></div>
+          <div class="panel-body">
+            <table class="dt">
+              <thead><tr><th>Forum</th><th>Frequency</th><th>Chair</th><th>CSI Agenda Items</th></tr></thead>
+              <tbody>
+                <tr><td class="dt-pri">Weekly Ops Review</td><td class="dt-mono">Weekly</td><td class="dt-mono">IT Manager</td><td>CSI items not progressed; PIR actions overdue; SLA breach review</td></tr>
+                <tr><td class="dt-pri">PIR Meeting</td><td class="dt-mono">Per P1/trigger</td><td class="dt-mono">Infra Lead</td><td>Root cause; lessons captured; CSI register updated; action owner assigned</td></tr>
+                <tr><td class="dt-pri">Monthly Service Review</td><td class="dt-mono">Monthly</td><td class="dt-mono">IT Manager (per tower)</td><td>CSI progress per domain; KPI vs target; improvement actions</td></tr>
+                <tr><td class="dt-pri">Monthly CIO Report</td><td class="dt-mono">Monthly</td><td class="dt-mono">IT Manager</td><td>CSI status summary; savings realised; maturity progress; open lessons</td></tr>
+                <tr><td class="dt-pri">Quarterly Strategy Review</td><td class="dt-mono">Quarterly</td><td class="dt-mono">IT Manager + CIO</td><td>CSI programme health; maturity score update; investment requirements; roadmap review</td></tr>
+                <tr><td class="dt-pri">Annual Framework Review</td><td class="dt-mono">Annually</td><td class="dt-mono">IT Manager</td><td>Full CSI register review; lessons register review; maturity re-assessment; roadmap update</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Escalation Standards</span></div>
+          <div class="panel-body">
+            <div class="mm"><span class="mm-label">CSI item with no progress for 2 months</span><span class="mm-val" style="color:var(--copper);">Escalate to IT Manager — immediate</span></div>
+            <div class="mm"><span class="mm-label">CSI item with no progress for 3 months</span><span class="mm-val" style="color:var(--red-ink);">CIO notification + revised plan required</span></div>
+            <div class="mm"><span class="mm-label">PIR action not closed within 60 days</span><span class="mm-val" style="color:var(--copper);">IT Manager review — updated date required</span></div>
+            <div class="mm"><span class="mm-label">PIR action not closed within 90 days</span><span class="mm-val" style="color:var(--red-ink);">CIO flagged — included in monthly report</span></div>
+            <div class="mm"><span class="mm-label">Maturity score declining vs prior quarter</span><span class="mm-val" style="color:var(--red-ink);">CIO immediate notification — root cause required</span></div>
+            <div class="mm"><span class="mm-label">Savings below 80% of quarterly target</span><span class="mm-val" style="color:var(--copper);">IT Manager + Finance Director review</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel sp">
+          <div class="panel-head"><span class="panel-title">RACI — Improvement Programme</span></div>
+          <div class="panel-body">
+            <table class="dt">
+              <thead><tr><th>Activity</th><th>IT Manager</th><th>Infra Lead</th><th>SD Supervisor</th><th>IT Ops Analyst</th></tr></thead>
+              <tbody>
+                <tr><td class="dt-pri">CSI register ownership</td><td class="dt-mono" style="color:var(--copper);">A</td><td class="dt-mono">C</td><td class="dt-mono">C</td><td class="dt-mono" style="color:var(--sage);">R</td></tr>
+                <tr><td class="dt-pri">Maturity assessment</td><td class="dt-mono" style="color:var(--copper);">A/R</td><td class="dt-mono">C</td><td class="dt-mono">C</td><td class="dt-mono">I</td></tr>
+                <tr><td class="dt-pri">PIR facilitation</td><td class="dt-mono">A</td><td class="dt-mono" style="color:var(--sage);">R</td><td class="dt-mono">C</td><td class="dt-mono">I</td></tr>
+                <tr><td class="dt-pri">Lessons register</td><td class="dt-mono">A</td><td class="dt-mono" style="color:var(--sage);">R</td><td class="dt-mono">C</td><td class="dt-mono">C</td></tr>
+                <tr><td class="dt-pri">Savings tracking</td><td class="dt-mono">A</td><td class="dt-mono">I</td><td class="dt-mono">I</td><td class="dt-mono" style="color:var(--sage);">R</td></tr>
+                <tr><td class="dt-pri">CIO reporting</td><td class="dt-mono" style="color:var(--sage);">R/A</td><td class="dt-mono">C</td><td class="dt-mono">C</td><td class="dt-mono">C</td></tr>
+                <tr><td class="dt-pri">KB article creation</td><td class="dt-mono">A</td><td class="dt-mono">R</td><td class="dt-mono" style="color:var(--sage);">R</td><td class="dt-mono">I</td></tr>
+                <tr><td class="dt-pri">KPI trend analysis</td><td class="dt-mono">A</td><td class="dt-mono">C</td><td class="dt-mono">C</td><td class="dt-mono" style="color:var(--sage);">R</td></div></tr>
+              </tbody>
+            </table>
+            <div class="annotation">R = Responsible · A = Accountable · C = Consulted · I = Informed</div>
+          </div>
+        </div>
+
+        <div class="pull-quote">
+          "The measure of a mature IT function is not that it has a CSI register. It is that the CSI register is not needed — because improvement has become the default response to every observation, every conversation, every week."
+          <cite>— IT Maturity Principle · ACG IT Governance Framework</cite>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+  <div class="rule-dbl"></div>
+  <footer class="site-footer">
+    <div class="footer-copy">
+      Aureon Consulting Group · IT Infrastructure & Support Division<br>
+      Senior IT Infrastructure & Support Manager · Reporting to: Group CIO<br>
+      This document is reviewed annually and updated following material changes to the improvement programme, maturity assessment, or strategic priorities.
+    </div>
+    <div class="footer-meta">
+      <div id="footer-date"></div>
+      <div>VERSION 1.0 · 2025</div>
+      <div>CLASSIFICATION: INTERNAL</div>
+    </div>
+  </footer>
+
+</div><!-- /wrapper -->
+
+<script>
+// ── DATE ──────────────────────────────────────────────────────
+const now = new Date();
+const ds = now.toLocaleDateString('en-ZA',{day:'2-digit',month:'long',year:'numeric'});
+document.getElementById('live-date').textContent = 'Published: ' + ds;
+document.getElementById('footer-date').textContent = ds.toUpperCase();
+
+// ── TABS ──────────────────────────────────────────────────────
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + t).classList.add('active');
+    setTimeout(() => animateFills(document.getElementById('tab-' + t)), 80);
+  });
+});
+
+// ── ANIMATE FILLS ─────────────────────────────────────────────
+function animateFills(panel) {
+  panel.querySelectorAll('.prog-fill, .domain-fill, .t-fill, .cap-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0';
+    requestAnimationFrame(() => setTimeout(() => { el.style.width = w; }, 10));
+  });
+}
+setTimeout(() => animateFills(document.getElementById('tab-overview')), 150);
+</script>
+</body>
+</html>
